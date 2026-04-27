@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mws-model-selection-assistant"
+version = "0.1.0"
+description = "OpenAI-compatible assistant that selects MWS GPT Model Hub models via Google ADK and live docs retrieval."
+requires-python = ">=3.10"
+dependencies = [
+    "google-adk==1.31.1",
+    "pydantic>=2.7",
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

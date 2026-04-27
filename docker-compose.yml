@@ -1,0 +1,17 @@
+services:
+  assistant:
+    build: .
+    image: mws-model-selection-assistant:0.1.0
+    container_name: mws-assistant
+    ports:
+      - "8080:8080"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8080
+      LOG_LEVEL: INFO
+      BILLING_STRATEGY: daily_window
+      PRICING_MODE: auto
+      MWS_CACHE_TTL_SECONDS: "900"
+      # GOOGLE_API_KEY: "${GOOGLE_API_KEY:-}"   # включает LLM-разбор сценария
+      # LLM_MODEL: gemini-2.0-flash
+    restart: unless-stopped
